@@ -1,0 +1,238 @@
+# Codex God Setup
+
+> Multi-agent orchestration system for OpenAI Codex CLI with 21 specialized agents, automated workflows, and cost-optimized model routing.
+
+## Quick Start
+
+### Option A: One-Command Install (Recommended)
+
+```bash
+npx codex-god-setup
+```
+
+That's it. All 21 agents, 15 skills, 9 hooks, and 3 pattern rules are installed globally and work in every project.
+
+> **Note:** Use `npx`, not `npm install`. This package is a CLI installer that sets up `~/.codex/` and `~/.agents/` — it's not a library dependency.
+
+### Option B: Clone and Install
+
+```bash
+git clone https://github.com/iabhisekbosepm/codex-god-setup.git
+cd codex-god-setup && ./setup.sh
+```
+
+### What Gets Installed
+
+```
+~/.codex/
+├── AGENTS.md          ← Global instructions (loaded every session)
+├── config.toml        ← Model & feature configuration
+├── hooks.json         ← Hook configuration
+├── agents/            ← 21 agents
+├── patterns/          ← 3 shared rules
+└── hooks/             ← 9 hook scripts
+
+~/.agents/
+└── skills/            ← 15 slash commands
+```
+
+Safe to run multiple times (idempotent). Existing config files are backed up if non-empty.
+
+### Option C: Copy Into a Single Project
+
+```bash
+# Copy everything into your project
+cp -r codex-god-setup/ your-project/.codex-god/
+
+# Or just copy AGENTS.md to project root
+cp codex-god-setup/AGENTS.md your-project/AGENTS.md
+```
+
+Codex CLI auto-reads `AGENTS.md` from the project root on every conversation start.
+
+### What Goes Where (Global vs Project)
+
+| Resource | Global | Project |
+|----------|--------|---------|
+| Agents | `~/.codex/agents/*.md` | `.codex/agents/*.md` |
+| Skills | `~/.agents/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` |
+| Patterns | `~/.codex/patterns/*.md` | `patterns/*.md` |
+| Hooks | `~/.codex/hooks.json` + `hooks/*.sh` | `.codex/hooks.json` + `.codex/hooks/*.sh` |
+| Instructions | `~/.codex/AGENTS.md` | `AGENTS.md` (project root) |
+| Config | `~/.codex/config.toml` | `.codex/config.toml` |
+
+> **Note:** Project-level resources override globals with the same name.
+
+## Project Structure
+
+```
+codex-god-setup/
+  setup.sh                  ← Global install script (run once)
+  AGENTS.md                 ← AI instructions (loaded every session)
+  README.md                 ← You are here (human docs)
+  agents/                   ← 21 specialized agent definitions
+  patterns/                 ← Shared coding standards & rules
+  skills/
+    skills.md               ← Skills routing matrix
+  .agents/
+    skills/                 ← 15 slash command definitions
+  .codex/
+    hooks/                  ← 9 hook shell scripts
+```
+
+## Agents (21)
+
+| Agent | Purpose | Model |
+|-------|---------|-------|
+| `architect` | System design, scalability, trade-offs | o3 |
+| `planner` | Implementation planning, phased delivery | o3 |
+| `code-architect` | Feature blueprints from existing patterns | gpt-4.1 |
+| `code-explorer` | Deep codebase analysis, execution tracing | gpt-4.1 |
+| `code-reviewer` | General code quality, React/Node patterns | gpt-4.1 |
+| `typescript-reviewer` | TypeScript type safety, async, idiomatic TS/JS | gpt-4.1 |
+| `python-reviewer` | PEP 8, type hints, Pythonic idioms | gpt-4.1 |
+| `security-reviewer` | OWASP Top 10, secrets, auth, input validation | gpt-4.1 |
+| `silent-failure-hunter` | Empty catches, swallowed errors | gpt-4.1 |
+| `comment-analyzer` | Comment accuracy, staleness | gpt-4.1 |
+| `build-error-resolver` | Fix type/build errors with minimal diffs | gpt-4.1 |
+| `performance-optimizer` | Profiling, bundle, rendering, query optimization | gpt-4.1 |
+| `code-simplifier` | Simplify without changing behavior | gpt-4.1 |
+| `refactor-cleaner` | Dead code removal, duplicate consolidation | gpt-4.1 |
+| `e2e-runner` | E2E tests via Playwright | gpt-4.1 |
+| `doc-updater` | Codemaps, READMEs, API docs | gpt-4.1-mini |
+| `seo-specialist` | Technical SEO, meta tags, structured data | gpt-4.1 |
+| `gan-planner` | Expand prompt to full product spec | o3 |
+| `gan-generator` | Build the app, iterate on feedback | o3 |
+| `gan-evaluator` | Test live app, score, provide feedback | o3 |
+| `eval-architect` | LLM eval pipeline: auto-detect, datasets, evaluators, CI | o3 |
+
+## Slash Commands (15)
+
+| Command | What It Does |
+|---------|-------------|
+| `/review` | Full code review pipeline |
+| `/plan <feature>` | Create implementation plan |
+| `/pipeline <feature>` | Full dev pipeline: explore to docs |
+| `/fix-build` | Fix build/type errors |
+| `/quick-fix <bug>` | Diagnose, fix, verify a bug |
+| `/audit` | Run ALL quality gates |
+| `/security-audit` | OWASP Top 10 + secrets scan |
+| `/explore <area>` | Deep-dive codebase area |
+| `/optimize <target>` | Profile and fix performance |
+| `/cleanup` | Remove dead code, simplify |
+| `/docs` | Update documentation |
+| `/pr-review <number>` | Review GitHub PR |
+| `/gan <prompt>` | GAN harness from prompt |
+| `/seo-audit` | Technical SEO audit |
+| `/eval [project]` | Generate Langfuse evaluation pipeline |
+
+## Hooks (9)
+
+| Hook | Event | Effect |
+|------|-------|--------|
+| `force-push-guard` | PreToolUse | BLOCKS `git push --force` |
+| `destructive-guard` | PreToolUse | BLOCKS `rm -rf /`, `git reset --hard` |
+| `git-push-guard` | PreToolUse | WARNS on push to main/master |
+| `pre-commit-check` | PreToolUse | WARNS about secrets, console.log, TODOs |
+| `env-setup` | SessionStart | Loads environment, lists commands |
+| `post-edit-track` | PostToolUse | Tracks edited files for review |
+| `stop-checklist` | Stop | Reminds about pending reviews |
+| `notify` | Notification | macOS notification when input needed |
+| `prompt-context` | UserPromptSubmit | Extension point |
+
+## Automated Workflows
+
+### Build a Feature
+`code-explorer` → `architect` → `planner` → build → `build-error-resolver` → `code-reviewer` → `typescript/python-reviewer` → `security-reviewer` → `silent-failure-hunter` → `performance-optimizer` → `e2e-runner` → `doc-updater`
+
+### Fix a Bug
+`code-explorer` → fix → `build-error-resolver` → `code-reviewer` → `security-reviewer` → `e2e-runner`
+
+### Code Review (PR)
+`code-reviewer` → `typescript/python-reviewer` → `security-reviewer` → `silent-failure-hunter` → `comment-analyzer` → `performance-optimizer`
+
+### Refactoring Sprint
+`code-explorer` → `refactor-cleaner` → `code-simplifier` → `build-error-resolver` → `code-reviewer` → `e2e-runner` → `doc-updater`
+
+### GAN Harness
+`gan-planner` → `gan-generator` → `gan-evaluator` → (iterate until 7.0/10) → `code-reviewer` → `security-reviewer` → `doc-updater`
+
+### SEO Audit
+`seo-specialist` → `performance-optimizer` → fix → `seo-specialist` (verify)
+
+### Eval Pipeline
+`code-explorer` (detect app type) → `eval-architect` (generate evals/) → verify → optionally `setup_langfuse.py`
+
+## Model Routing
+
+| Tier | Model | Use For |
+|------|-------|---------|
+| Lite | gpt-4.1-mini | Docs, codemaps, formatting |
+| Standard | gpt-4.1 | Reviews, analysis, testing, refactoring |
+| Power | o3 | Architecture, planning, GAN, creative judgment |
+
+## Extending This Setup
+
+### Add a New Agent
+
+1. Create `agents/your-agent.md` with frontmatter:
+   ```yaml
+   ---
+   name: your-agent
+   description: "What it does"
+   tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
+   model: gpt-4.1
+   ---
+   ```
+2. Write agent instructions in the body
+3. Add to Skills Matrix in `skills/skills.md`
+
+### Add a New Slash Command
+
+1. Create `.agents/skills/your-command/SKILL.md`:
+   ```yaml
+   ---
+   name: your-command
+   description: "When to use this"
+   argument-hint: "[argument]"
+   allowed-tools: Read Write Edit Bash Grep Glob
+   model: gpt-4.1
+   ---
+   ```
+2. Use `$ARGUMENTS` for user input
+3. Reference `agents/*.md` for methodology
+
+### Add a New Hook
+
+1. Create `.codex/hooks/your-hook.sh` (`chmod +x`)
+2. Read JSON from stdin, write JSON to stdout
+3. Exit 0 = continue, exit 2 = block
+4. Register in `.codex/hooks.json`
+
+## Comparison: Claude God Setup vs Codex God Setup
+
+| Aspect | Claude Version | Codex Version |
+|--------|---------------|---------------|
+| Instructions | `CLAUDE.md` | `AGENTS.md` |
+| Config dir | `~/.claude/` | `~/.codex/` |
+| Skills dir | `~/.claude/skills/` | `~/.agents/skills/` |
+| Hooks config | `settings.json` | `hooks.json` |
+| System config | Embedded in CLAUDE.md | `config.toml` |
+| Lite model | haiku | gpt-4.1-mini |
+| Standard model | sonnet | gpt-4.1 |
+| Power model | opus | o3 |
+| CLI command | `claude` | `codex` |
+| Install | `npx claude-god-setup` | `npx codex-god-setup` |
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| Slash command not found | Verify `~/.agents/skills/<name>/SKILL.md` exists |
+| Hook not firing | Check `~/.codex/hooks.json`, verify `codex_hooks = true` in config.toml |
+| Hook blocking unexpectedly | Check exit code in hook script (2 = block) |
+| Agent not triggering | Reference agent file directly |
+| Wrong model | Check agent/skill frontmatter `model` field |
+| GAN stuck in loop | Check if score is improving, adjust spec |
+| Build agent over-changing | Tell it: "minimal diffs only" |
+| Config not loading | Check `~/.codex/config.toml` syntax (must be valid TOML) |
