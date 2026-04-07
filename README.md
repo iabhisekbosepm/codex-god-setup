@@ -10,9 +10,9 @@
 npx codex-god-setup
 ```
 
-That's it. All 21 agents, 15 skills, 9 hooks, and 3 pattern rules are installed globally and work in every project.
+That's it. All 21 agents, 15 reusable Codex skills, 9 hooks, and 3 pattern rules are installed globally and work in every project.
 
-> **Note:** Use `npx`, not `npm install`. This package is a CLI installer that sets up `~/.codex/` and `~/.agents/` — it's not a library dependency.
+> **Note:** Use `npx`, not `npm install`. This package is a CLI installer that sets up `~/.codex/` — it's not a library dependency.
 
 ### Option B: Clone and Install
 
@@ -29,11 +29,9 @@ cd codex-god-setup && ./setup.sh
 ├── config.toml        ← Model & feature configuration
 ├── hooks.json         ← Hook configuration
 ├── agents/            ← 21 agents
+├── skills/            ← 15 reusable skills
 ├── patterns/          ← 3 shared rules
 └── hooks/             ← 9 hook scripts
-
-~/.agents/
-└── skills/            ← 15 slash commands
 ```
 
 Safe to run multiple times (idempotent). Existing config files are backed up if non-empty.
@@ -55,13 +53,36 @@ Codex CLI auto-reads `AGENTS.md` from the project root on every conversation sta
 | Resource | Global | Project |
 |----------|--------|---------|
 | Agents | `~/.codex/agents/*.md` | `.codex/agents/*.md` |
-| Skills | `~/.agents/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` |
+| Skills | `~/.codex/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` |
 | Patterns | `~/.codex/patterns/*.md` | `patterns/*.md` |
 | Hooks | `~/.codex/hooks.json` + `hooks/*.sh` | `.codex/hooks.json` + `.codex/hooks/*.sh` |
 | Instructions | `~/.codex/AGENTS.md` | `AGENTS.md` (project root) |
 | Config | `~/.codex/config.toml` | `.codex/config.toml` |
 
 > **Note:** Project-level resources override globals with the same name.
+
+## How To Use It
+
+This repo installs custom Codex skills, not built-in `/` menu commands.
+
+- Type `/skills` to open the skills picker.
+- Type `$review`, `$plan`, `$audit`, `$quick-fix`, etc. to invoke a skill directly.
+- You can also describe the task normally, and Codex may choose a matching skill automatically based on the skill description.
+
+Examples:
+
+```text
+$review
+$plan add Stripe subscription flow
+$quick-fix login form submits twice
+$security-audit src/api
+```
+
+Important:
+
+- The plain `/` popup in Codex shows built-in slash commands such as `/model`, `/status`, and `/agent`.
+- These custom repo skills do not appear there as `/review` or `/plan`.
+- If you add or change skills and they do not appear yet, restart Codex.
 
 ## Project Structure
 
@@ -75,7 +96,7 @@ codex-god-setup/
   skills/
     skills.md               ← Skills routing matrix
   .agents/
-    skills/                 ← 15 slash command definitions
+    skills/                 ← 15 custom skill definitions
   .codex/
     hooks/                  ← 9 hook shell scripts
 ```
@@ -106,25 +127,25 @@ codex-god-setup/
 | `gan-evaluator` | Test live app, score, provide feedback | gpt-5.4 |
 | `eval-architect` | LLM eval pipeline: auto-detect, datasets, evaluators, CI | gpt-5.4 |
 
-## Slash Commands (15)
+## Skills (15)
 
-| Command | What It Does |
-|---------|-------------|
-| `/review` | Full code review pipeline |
-| `/plan <feature>` | Create implementation plan |
-| `/pipeline <feature>` | Full dev pipeline: explore to docs |
-| `/fix-build` | Fix build/type errors |
-| `/quick-fix <bug>` | Diagnose, fix, verify a bug |
-| `/audit` | Run ALL quality gates |
-| `/security-audit` | OWASP Top 10 + secrets scan |
-| `/explore <area>` | Deep-dive codebase area |
-| `/optimize <target>` | Profile and fix performance |
-| `/cleanup` | Remove dead code, simplify |
-| `/docs` | Update documentation |
-| `/pr-review <number>` | Review GitHub PR |
-| `/gan <prompt>` | GAN harness from prompt |
-| `/seo-audit` | Technical SEO audit |
-| `/eval [project]` | Generate Langfuse evaluation pipeline |
+| Skill | What It Does | Example |
+|-------|--------------|---------|
+| `$review` | Full code review pipeline | `$review src/checkout` |
+| `$plan <feature>` | Create implementation plan | `$plan add team billing` |
+| `$pipeline <feature>` | Full dev pipeline: explore to docs | `$pipeline build invoice export` |
+| `$fix-build` | Fix build/type errors | `$fix-build` |
+| `$quick-fix <bug>` | Diagnose, fix, verify a bug | `$quick-fix file upload fails on Safari` |
+| `$audit` | Run ALL quality gates | `$audit` |
+| `$security-audit <path>` | OWASP Top 10 + secrets scan | `$security-audit src/api` |
+| `$explore <area>` | Deep-dive codebase area | `$explore auth flow` |
+| `$optimize <target>` | Profile and fix performance | `$optimize dashboard` |
+| `$cleanup` | Remove dead code, simplify | `$cleanup` |
+| `$docs` | Update documentation | `$docs` |
+| `$pr-review <number>` | Review GitHub PR | `$pr-review 42` |
+| `$gan <prompt>` | GAN harness from prompt | `$gan build a habit tracker` |
+| `$seo-audit <url-or-path>` | Technical SEO audit | `$seo-audit https://example.com` |
+| `$eval [project]` | Generate Langfuse evaluation pipeline | `$eval support chatbot` |
 
 ## Hooks (9)
 
@@ -187,7 +208,7 @@ codex-god-setup/
 2. Write agent instructions in the body
 3. Add to Skills Matrix in `skills/skills.md`
 
-### Add a New Slash Command
+### Add a New Skill
 
 1. Create `.agents/skills/your-command/SKILL.md`:
    ```yaml
@@ -201,6 +222,7 @@ codex-god-setup/
    ```
 2. Use `$ARGUMENTS` for user input
 3. Reference `agents/*.md` for methodology
+4. Invoke it with `$your-command` or from `/skills`
 
 ### Add a New Hook
 
@@ -215,7 +237,7 @@ codex-god-setup/
 |--------|---------------|---------------|
 | Instructions | `CLAUDE.md` | `AGENTS.md` |
 | Config dir | `~/.claude/` | `~/.codex/` |
-| Skills dir | `~/.claude/skills/` | `~/.agents/skills/` |
+| Skills dir | `~/.claude/skills/` | `~/.codex/skills/` |
 | Hooks config | `settings.json` | `hooks.json` |
 | System config | Embedded in CLAUDE.md | `config.toml` |
 | Lite model | haiku | gpt-5.4-mini |
@@ -228,7 +250,8 @@ codex-god-setup/
 
 | Problem | Solution |
 |---------|----------|
-| Slash command not found | Verify `~/.agents/skills/<name>/SKILL.md` exists |
+| Skill not showing in `/skills` | Verify `~/.codex/skills/<name>/SKILL.md` exists, then restart Codex |
+| Typed `/review` and nothing appeared | Use `/skills` or type `$review` directly; custom skills are not listed in the plain `/` popup |
 | Hook not firing | Check `~/.codex/hooks.json`, verify `codex_hooks = true` in config.toml |
 | Hook blocking unexpectedly | Check exit code in hook script (2 = block) |
 | Agent not triggering | Reference agent file directly |

@@ -9,7 +9,6 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 CODEX_DIR="$HOME/.codex"
-AGENTS_DIR="$HOME/.agents"
 
 echo "=== Codex God Setup — Global Install ==="
 echo ""
@@ -23,10 +22,10 @@ echo "  ✓ $AGENT_COUNT agents → ~/.codex/agents/"
 
 # ── 2. Skills ──────────────────────────────────────────────
 echo "[2/7] Installing skills..."
-mkdir -p "$AGENTS_DIR/skills"
-cp -r "$SCRIPT_DIR/.agents/skills/"* "$AGENTS_DIR/skills/"
+mkdir -p "$CODEX_DIR/skills"
+cp -r "$SCRIPT_DIR/.agents/skills/"* "$CODEX_DIR/skills/"
 SKILL_COUNT=$(ls -d "$SCRIPT_DIR/.agents/skills/"*/ | wc -l | tr -d ' ')
-echo "  ✓ $SKILL_COUNT skills → ~/.agents/skills/"
+echo "  ✓ $SKILL_COUNT skills → ~/.codex/skills/"
 
 # ── 3. Patterns ───────────────────────────────────────────
 echo "[3/7] Installing patterns..."
@@ -270,11 +269,9 @@ echo "  ├── AGENTS.md          ← Global instructions (loaded every sessi
 echo "  ├── config.toml        ← Model & feature configuration"
 echo "  ├── hooks.json         ← Hook configuration"
 echo "  ├── agents/            ← $AGENT_COUNT agents"
+echo "  ├── skills/            ← $SKILL_COUNT slash commands"
 echo "  ├── patterns/          ← $PATTERN_COUNT shared rules"
 echo "  └── hooks/             ← $HOOK_COUNT hook scripts"
-echo ""
-echo "  ~/.agents/"
-echo "  └── skills/            ← $SKILL_COUNT slash commands"
 echo ""
 echo "All agents, skills, hooks, and rules are now available in every project."
 echo "Run 'codex' in any directory to start using them."

@@ -1,6 +1,6 @@
 {
   "name": "codex-god-setup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Multi-agent orchestration system for OpenAI Codex CLI — 21 agents, 15 skills, 9 hooks, auto-routing, and safety guards. One command to supercharge any project.",
   "bin": {
     "codex-god-setup": "./bin/install.js"
