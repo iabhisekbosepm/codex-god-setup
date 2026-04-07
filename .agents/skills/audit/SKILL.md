@@ -2,7 +2,7 @@
 name: audit
 description: "Run all quality gate agents on the codebase: code review, security, performance, silent failures, comments."
 allowed-tools: Read Grep Glob Bash
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /audit — Full Quality Audit

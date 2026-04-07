@@ -2,7 +2,7 @@
 name: docs
 description: "Update documentation and codemaps from the current codebase state."
 allowed-tools: Read Write Edit Bash Grep Glob
-model: gpt-4.1-mini
+model: gpt-5.4-mini
 ---
 
 # /docs — Documentation Update

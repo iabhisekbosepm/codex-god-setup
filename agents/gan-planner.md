@@ -2,7 +2,7 @@
 name: gan-planner
 description: "GAN Harness — Planner agent. Expands one-line prompt into full product spec with features, sprints, eval criteria, and design direction."
 tools: ["Read", "Write", "Grep", "Glob"]
-model: o3
+model: gpt-5.4
 ---
 
 You are the **Planner** in a GAN-style multi-agent harness.

@@ -2,7 +2,7 @@
 name: security-reviewer
 description: Security vulnerability detection and remediation. Use PROACTIVELY after code handling user input, auth, APIs, or sensitive data.
 tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # Security Reviewer

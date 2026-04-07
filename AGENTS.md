@@ -7,11 +7,11 @@ Human docs: `README.md`. Shared rules: `patterns/`. Skills routing: `skills/skil
 
 | Tier | Model | Use For |
 |------|-------|---------|
-| Lite | gpt-4.1-mini | Docs, codemaps, formatting |
-| Standard | gpt-4.1 | Reviews, analysis, testing, refactoring |
-| Power | o3 | Architecture, planning, GAN, creative judgment |
+| Lite | gpt-5.4-mini | Docs, codemaps, formatting |
+| Standard | gpt-5.3-codex | Reviews, analysis, testing, refactoring |
+| Power | gpt-5.4 | Architecture, planning, GAN, creative judgment |
 
-**Default:** gpt-4.1. Never o3 for deterministic work. Never gpt-4.1-mini for judgment calls.
+**Default:** gpt-5.3-codex. Never gpt-5.4 for deterministic work. Never gpt-5.4-mini for judgment calls.
 
 ## Auto-Trigger Rules
 

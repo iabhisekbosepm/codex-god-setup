@@ -2,7 +2,7 @@
 name: performance-optimizer
 description: Performance analysis and optimization specialist. Use PROACTIVELY for bottlenecks, slow code, bundle sizes, and runtime performance.
 tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # Performance Optimizer

@@ -3,7 +3,7 @@ name: explore
 description: "Deep-dive into a codebase area. Traces execution paths, maps architecture, documents dependencies and patterns."
 argument-hint: "[feature-or-area]"
 allowed-tools: Read Grep Glob Bash
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /explore — Codebase Deep Dive

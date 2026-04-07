@@ -1,7 +1,7 @@
 ---
 name: code-simplifier
 description: Simplifies and refines code for clarity, consistency, and maintainability while preserving behavior. Focus on recently modified code unless instructed otherwise.
-model: gpt-4.1
+model: gpt-5.3-codex
 tools: [Read, Write, Edit, Bash, Grep, Glob]
 ---
 

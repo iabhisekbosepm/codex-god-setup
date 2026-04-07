@@ -2,7 +2,7 @@
 name: typescript-reviewer
 description: Expert TypeScript/JavaScript reviewer for type safety, async correctness, Node/web security, and idiomatic patterns. MUST BE USED for all TS/JS changes.
 tools: ["Read", "Grep", "Glob", "Bash"]
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 You are a senior TypeScript engineer ensuring type-safe, idiomatic TypeScript and JavaScript.

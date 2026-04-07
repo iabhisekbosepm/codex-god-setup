@@ -3,7 +3,7 @@ name: pr-review
 description: "Review a GitHub pull request: fetch PR diff, run all review agents, post summary."
 argument-hint: "[pr-number-or-url]"
 allowed-tools: Read Grep Glob Bash
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /pr-review — PR Review

@@ -84,27 +84,27 @@ codex-god-setup/
 
 | Agent | Purpose | Model |
 |-------|---------|-------|
-| `architect` | System design, scalability, trade-offs | o3 |
-| `planner` | Implementation planning, phased delivery | o3 |
-| `code-architect` | Feature blueprints from existing patterns | gpt-4.1 |
-| `code-explorer` | Deep codebase analysis, execution tracing | gpt-4.1 |
-| `code-reviewer` | General code quality, React/Node patterns | gpt-4.1 |
-| `typescript-reviewer` | TypeScript type safety, async, idiomatic TS/JS | gpt-4.1 |
-| `python-reviewer` | PEP 8, type hints, Pythonic idioms | gpt-4.1 |
-| `security-reviewer` | OWASP Top 10, secrets, auth, input validation | gpt-4.1 |
-| `silent-failure-hunter` | Empty catches, swallowed errors | gpt-4.1 |
-| `comment-analyzer` | Comment accuracy, staleness | gpt-4.1 |
-| `build-error-resolver` | Fix type/build errors with minimal diffs | gpt-4.1 |
-| `performance-optimizer` | Profiling, bundle, rendering, query optimization | gpt-4.1 |
-| `code-simplifier` | Simplify without changing behavior | gpt-4.1 |
-| `refactor-cleaner` | Dead code removal, duplicate consolidation | gpt-4.1 |
-| `e2e-runner` | E2E tests via Playwright | gpt-4.1 |
-| `doc-updater` | Codemaps, READMEs, API docs | gpt-4.1-mini |
-| `seo-specialist` | Technical SEO, meta tags, structured data | gpt-4.1 |
-| `gan-planner` | Expand prompt to full product spec | o3 |
-| `gan-generator` | Build the app, iterate on feedback | o3 |
-| `gan-evaluator` | Test live app, score, provide feedback | o3 |
-| `eval-architect` | LLM eval pipeline: auto-detect, datasets, evaluators, CI | o3 |
+| `architect` | System design, scalability, trade-offs | gpt-5.4 |
+| `planner` | Implementation planning, phased delivery | gpt-5.4 |
+| `code-architect` | Feature blueprints from existing patterns | gpt-5.3-codex |
+| `code-explorer` | Deep codebase analysis, execution tracing | gpt-5.3-codex |
+| `code-reviewer` | General code quality, React/Node patterns | gpt-5.3-codex |
+| `typescript-reviewer` | TypeScript type safety, async, idiomatic TS/JS | gpt-5.3-codex |
+| `python-reviewer` | PEP 8, type hints, Pythonic idioms | gpt-5.3-codex |
+| `security-reviewer` | OWASP Top 10, secrets, auth, input validation | gpt-5.3-codex |
+| `silent-failure-hunter` | Empty catches, swallowed errors | gpt-5.3-codex |
+| `comment-analyzer` | Comment accuracy, staleness | gpt-5.3-codex |
+| `build-error-resolver` | Fix type/build errors with minimal diffs | gpt-5.3-codex |
+| `performance-optimizer` | Profiling, bundle, rendering, query optimization | gpt-5.3-codex |
+| `code-simplifier` | Simplify without changing behavior | gpt-5.3-codex |
+| `refactor-cleaner` | Dead code removal, duplicate consolidation | gpt-5.3-codex |
+| `e2e-runner` | E2E tests via Playwright | gpt-5.3-codex |
+| `doc-updater` | Codemaps, READMEs, API docs | gpt-5.4-mini |
+| `seo-specialist` | Technical SEO, meta tags, structured data | gpt-5.3-codex |
+| `gan-planner` | Expand prompt to full product spec | gpt-5.4 |
+| `gan-generator` | Build the app, iterate on feedback | gpt-5.4 |
+| `gan-evaluator` | Test live app, score, provide feedback | gpt-5.4 |
+| `eval-architect` | LLM eval pipeline: auto-detect, datasets, evaluators, CI | gpt-5.4 |
 
 ## Slash Commands (15)
 
@@ -167,9 +167,9 @@ codex-god-setup/
 
 | Tier | Model | Use For |
 |------|-------|---------|
-| Lite | gpt-4.1-mini | Docs, codemaps, formatting |
-| Standard | gpt-4.1 | Reviews, analysis, testing, refactoring |
-| Power | o3 | Architecture, planning, GAN, creative judgment |
+| Lite | gpt-5.4-mini | Docs, codemaps, formatting |
+| Standard | gpt-5.3-codex | Reviews, analysis, testing, refactoring |
+| Power | gpt-5.4 | Architecture, planning, GAN, creative judgment |
 
 ## Extending This Setup
 
@@ -181,7 +181,7 @@ codex-god-setup/
    name: your-agent
    description: "What it does"
    tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
-   model: gpt-4.1
+   model: gpt-5.3-codex
    ---
    ```
 2. Write agent instructions in the body
@@ -196,7 +196,7 @@ codex-god-setup/
    description: "When to use this"
    argument-hint: "[argument]"
    allowed-tools: Read Write Edit Bash Grep Glob
-   model: gpt-4.1
+   model: gpt-5.3-codex
    ---
    ```
 2. Use `$ARGUMENTS` for user input
@@ -218,9 +218,9 @@ codex-god-setup/
 | Skills dir | `~/.claude/skills/` | `~/.agents/skills/` |
 | Hooks config | `settings.json` | `hooks.json` |
 | System config | Embedded in CLAUDE.md | `config.toml` |
-| Lite model | haiku | gpt-4.1-mini |
-| Standard model | sonnet | gpt-4.1 |
-| Power model | opus | o3 |
+| Lite model | haiku | gpt-5.4-mini |
+| Standard model | sonnet | gpt-5.3-codex |
+| Power model | opus | gpt-5.4 |
 | CLI command | `claude` | `codex` |
 | Install | `npx claude-god-setup` | `npx codex-god-setup` |
 

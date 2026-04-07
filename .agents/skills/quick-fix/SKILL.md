@@ -3,7 +3,7 @@ name: quick-fix
 description: "Fast bug fix: diagnose the issue, apply minimal fix, verify build passes, run targeted review."
 argument-hint: "[bug-description]"
 allowed-tools: Read Write Edit Bash Grep Glob
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /quick-fix — Rapid Bug Fix

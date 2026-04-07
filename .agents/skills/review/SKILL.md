@@ -3,7 +3,7 @@ name: review
 description: "Run the full code review pipeline on recent changes. Auto-selects reviewers based on file types."
 argument-hint: "[file-or-path]"
 allowed-tools: Read Grep Glob Bash
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /review — Code Review Pipeline

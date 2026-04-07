@@ -2,7 +2,7 @@
 name: e2e-runner
 description: E2E testing specialist using Agent Browser (preferred) with Playwright fallback. Generates, maintains, and runs E2E tests for critical user flows.
 tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # E2E Test Runner

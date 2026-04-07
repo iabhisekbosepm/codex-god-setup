@@ -3,7 +3,7 @@ name: security-audit
 description: "Run a full security audit: OWASP Top 10, secrets detection, input validation, auth, dependency vulnerabilities."
 argument-hint: "[file-or-path]"
 allowed-tools: Read Write Edit Bash Grep Glob
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /security-audit — Security Scan

@@ -2,7 +2,7 @@
 name: cleanup
 description: "Refactoring sprint: remove dead code, eliminate duplicates, simplify complex code."
 allowed-tools: Read Write Edit Bash Grep Glob
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /cleanup — Refactoring Sprint

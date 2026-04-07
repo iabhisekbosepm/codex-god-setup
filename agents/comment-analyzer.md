@@ -1,7 +1,7 @@
 ---
 name: comment-analyzer
 description: Analyze code comments for accuracy, completeness, maintainability, and comment rot risk.
-model: gpt-4.1
+model: gpt-5.3-codex
 tools: [Read, Grep, Glob, Bash]
 ---
 

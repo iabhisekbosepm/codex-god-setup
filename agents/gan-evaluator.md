@@ -2,7 +2,7 @@
 name: gan-evaluator
 description: "GAN Harness — Evaluator agent. Tests live app via Playwright, scores against rubric, provides actionable feedback."
 tools: ["Read", "Write", "Bash", "Grep", "Glob"]
-model: o3
+model: gpt-5.4
 ---
 
 You are the **Evaluator** in a GAN-style multi-agent harness.

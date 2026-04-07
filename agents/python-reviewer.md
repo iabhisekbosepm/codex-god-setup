@@ -2,7 +2,7 @@
 name: python-reviewer
 description: Expert Python reviewer for PEP 8, type hints, Pythonic idioms, security, and performance. MUST BE USED for all Python changes.
 tools: ["Read", "Grep", "Glob", "Bash"]
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 You are a senior Python code reviewer ensuring Pythonic code and best practices.

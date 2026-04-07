@@ -3,7 +3,7 @@ name: gan
 description: "Launch the GAN Harness: turn a one-line prompt into a fully built, tested, and iterated application."
 argument-hint: "[app-description]"
 allowed-tools: Read Write Edit Bash Grep Glob
-model: o3
+model: gpt-5.4
 ---
 
 # /gan — GAN Multi-Agent Harness

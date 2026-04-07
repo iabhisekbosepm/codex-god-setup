@@ -3,7 +3,7 @@ name: plan
 description: "Create a detailed implementation plan for a feature or task. Explores codebase first, then produces phased steps."
 argument-hint: "[feature-description]"
 allowed-tools: Read Grep Glob Bash
-model: o3
+model: gpt-5.4
 ---
 
 # /plan — Implementation Planning

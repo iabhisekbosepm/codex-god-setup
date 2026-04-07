@@ -2,7 +2,7 @@
 name: fix-build
 description: "Fix build errors and type errors with minimal changes. No refactoring — just get the build green."
 allowed-tools: Read Write Edit Bash Grep Glob
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /fix-build — Build Error Resolution

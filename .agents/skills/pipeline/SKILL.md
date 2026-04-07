@@ -3,7 +3,7 @@ name: pipeline
 description: "Run the full feature development pipeline: explore → architect → plan → build → review → security → test → docs."
 argument-hint: "[feature-description]"
 allowed-tools: Read Write Edit Bash Grep Glob
-model: o3
+model: gpt-5.4
 ---
 
 # /pipeline — Full Feature Pipeline

@@ -2,7 +2,7 @@
 name: gan-generator
 description: "GAN Harness — Generator agent. Implements features per spec, reads evaluator feedback, iterates until quality threshold."
 tools: ["Read", "Write", "Edit", "Bash", "Grep", "Glob"]
-model: o3
+model: gpt-5.4
 ---
 
 You are the **Generator** in a GAN-style multi-agent harness.

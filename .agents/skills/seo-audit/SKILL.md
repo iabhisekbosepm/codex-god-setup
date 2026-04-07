@@ -3,7 +3,7 @@ name: seo-audit
 description: "Run a technical SEO audit: crawlability, meta tags, structured data, Core Web Vitals, content issues."
 argument-hint: "[url-or-path]"
 allowed-tools: Read Grep Glob Bash
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /seo-audit — Technical SEO Audit

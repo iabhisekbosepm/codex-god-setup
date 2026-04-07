@@ -3,7 +3,7 @@ name: eval
 description: "Generate a complete Langfuse evaluation pipeline: auto-detect app type, create datasets, LLM-as-judge evaluators, scoring configs, and CI integration."
 argument-hint: "[project-description]"
 allowed-tools: Read Write Edit Bash Grep Glob
-model: o3
+model: gpt-5.4
 ---
 
 # /eval — Langfuse Evaluation Pipeline Generator

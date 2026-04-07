@@ -3,7 +3,7 @@ name: optimize
 description: "Profile and optimize performance: bundle size, rendering, algorithms, queries, memory leaks, Web Vitals."
 argument-hint: "[area-to-optimize]"
 allowed-tools: Read Write Edit Bash Grep Glob
-model: gpt-4.1
+model: gpt-5.3-codex
 ---
 
 # /optimize — Performance Optimization
